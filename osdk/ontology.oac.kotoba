@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-6492-eu-emf
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.euemfindustrysourcecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6492-eu-emf")
+  (:iri-base "https://itonami.cloud/ns/eu-emf-industry-source-catalog#")
+
+  (class :eu-emf-industry-source-catalog/IndustryAssociation
+    (:extends [:kotoba/Resource])
+    (:implements [:eu-emf-industry-source-catalog/DomainGovernedArtifact])
+    (:primary-key :eu-emf-industry-source-catalog/entityId)
+    (:required [:eu-emf-industry-source-catalog/entityId :eu-emf-industry-source-catalog/associationName :eu-emf-industry-source-catalog/isicCode :eu-emf-industry-source-catalog/iso3166Code :eu-emf-industry-source-catalog/isSupranational :eu-emf-industry-source-catalog/cataloguedAt])
+    (:invariant "Every ComplianceSource linked to an IndustryAssociation must have a non-empty sourceUrl and a lastVerifiedAt timestamp within the current ca")
+    (:meaning "Invariant enforcer"))
+
+  (class :eu-emf-industry-source-catalog/ComplianceSource
+    (:extends [:kotoba/Resource])
+    (:implements [:eu-emf-industry-source-catalog/DomainGovernedArtifact])
+    (:primary-key :eu-emf-industry-source-catalog/entityId)
+    (:required [:eu-emf-industry-source-catalog/entityId :eu-emf-industry-source-catalog/sourceTitle :eu-emf-industry-source-catalog/sourceUrl :eu-emf-industry-source-catalog/isFetched :eu-emf-industry-source-catalog/hasSelfRegulatoryCode :eu-emf-industry-source-catalog/lastVerifiedAt])
+    (:invariant "A Jurisdiction with isSupranational=true must have iso3166Code='EU' and cannot be linked to a country-level FamilyMember without an explicit")
+    (:meaning "Type constraint"))
+
+  (class :eu-emf-industry-source-catalog/Jurisdiction
+    (:extends [:kotoba/Resource])
+    (:implements [:eu-emf-industry-source-catalog/DomainGovernedArtifact])
+    (:primary-key :eu-emf-industry-source-catalog/entityId)
+    (:required [:eu-emf-industry-source-catalog/entityId :eu-emf-industry-source-catalog/jurisdictionName :eu-emf-industry-source-catalog/iso3166Code :eu-emf-industry-source-catalog/isSupranational :eu-emf-industry-source-catalog/mortgageRegistryLinked])
+    (:invariant "If a CatalogGap has severity >= 4 and gapType='no-self-reg-code', the parent IndustryAssociation must have at least one GovernanceRecord wit")
+    (:meaning "Business rule"))
+
+  (class :eu-emf-industry-source-catalog/CatalogGap
+    (:extends [:kotoba/Resource])
+    (:implements [:eu-emf-industry-source-catalog/DomainGovernedArtifact])
+    (:primary-key :eu-emf-industry-source-catalog/entityId)
+    (:required [:eu-emf-industry-source-catalog/entityId :eu-emf-industry-source-catalog/gapDescription :eu-emf-industry-source-catalog/gapType :eu-emf-industry-source-catalog/severity :eu-emf-industry-source-catalog/identifiedAt])
+    (:invariant "All FamilyMember records linked to a single IndustryAssociation must share the same isicCode, and their waveNumbers must form a contiguous s")
+    (:meaning "Cross-object invariant"))
+
+  (class :eu-emf-industry-source-catalog/FamilyMember
+    (:extends [:kotoba/Resource])
+    (:implements [:eu-emf-industry-source-catalog/DomainGovernedArtifact])
+    (:primary-key :eu-emf-industry-source-catalog/entityId)
+    (:required [:eu-emf-industry-source-catalog/entityId :eu-emf-industry-source-catalog/repositorySlug :eu-emf-industry-source-catalog/isicCode :eu-emf-industry-source-catalog/countryCode :eu-emf-industry-source-catalog/waveNumber :eu-emf-industry-source-catalog/adrReference])
+    (:invariant "Every GovernanceRecord must reference a valid adrId format matching the pattern '[0-9]{10}-[a-z-]+'.edn' and must be timestamped after the p")
+    (:meaning "Audit ledger constraint"))
+
+  (class :eu-emf-industry-source-catalog/GovernanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:eu-emf-industry-source-catalog/DomainGovernedArtifact])
+    (:primary-key :eu-emf-industry-source-catalog/entityId)
+    (:required [:eu-emf-industry-source-catalog/entityId :eu-emf-industry-source-catalog/adrId :eu-emf-industry-source-catalog/governorName :eu-emf-industry-source-catalog/decisionTimestamp :eu-emf-industry-source-catalog/isApproved :eu-emf-industry-source-catalog/socialImpactCategory])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An audit-ledger entry recording governance decisions, ADR references, and compliance-governor actions for the association catalog."))
+
+  (relation :eu-emf-industry-source-catalog/associationHasComplianceSource
+    (:from :eu-emf-industry-source-catalog/IndustryAssociation)
+    (:to :eu-emf-industry-source-catalog/ComplianceSource)
+    (:foreign-key :eu-emf-industry-source-catalog/entityId))
+
+  (relation :eu-emf-industry-source-catalog/associationCoversJurisdiction
+    (:from :eu-emf-industry-source-catalog/IndustryAssociation)
+    (:to :eu-emf-industry-source-catalog/Jurisdiction)
+    (:foreign-key :eu-emf-industry-source-catalog/entityId))
+
+  (relation :eu-emf-industry-source-catalog/associationHasCatalogGap
+    (:from :eu-emf-industry-source-catalog/IndustryAssociation)
+    (:to :eu-emf-industry-source-catalog/CatalogGap)
+    (:foreign-key :eu-emf-industry-source-catalog/entityId))
+
+  (relation :eu-emf-industry-source-catalog/associationSharesFamilyWith
+    (:from :eu-emf-industry-source-catalog/IndustryAssociation)
+    (:to :eu-emf-industry-source-catalog/FamilyMember)
+    (:foreign-key :eu-emf-industry-source-catalog/entityId))
+
+  (relation :eu-emf-industry-source-catalog/jurisdictionHasGovernanceRecord
+    (:from :eu-emf-industry-source-catalog/Jurisdiction)
+    (:to :eu-emf-industry-source-catalog/GovernanceRecord)
+    (:foreign-key :eu-emf-industry-source-catalog/entityId))
+
+  (action :eu-emf-industry-source-catalog/catalogue-association-source
+    (:target :eu-emf-industry-source-catalog/ComplianceSource)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new compliance source document against an industry association, recording fetch status and self-regulatory code presence."))
+
+  (action :eu-emf-industry-source-catalog/flag-catalog-gap
+    (:target :eu-emf-industry-source-catalog/CatalogGap)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an identified gap in the source catalog where a source was not fetched, quoted, or a self-regulatory code is absent."))
+
+  (action :eu-emf-industry-source-catalog/link-family-member
+    (:target :eu-emf-industry-source-catalog/FamilyMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Establish a sibling relationship between two association repositories sharing the same ISIC code within the cloud-itonami-assoc-* family."))
+
+  (action :eu-emf-industry-source-catalog/record-governance-decision
+    (:target :eu-emf-industry-source-catalog/GovernanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log an ADR-backed governance decision by the association-compliance-governor, including approval status and social impact categorization."))
+
+  (action :eu-emf-industry-source-catalog/verify-source-availability
+    (:target :eu-emf-industry-source-catalog/ComplianceSource)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verify the availability and accessibility of a catalogued compliance source, updating the last verification timestamp."))
+
+)
