@@ -1,6 +1,6 @@
-export { CatalogGap } from './objects/CatalogGap.js';
-export { ComplianceSource } from './objects/ComplianceSource.js';
-export { FamilyMember } from './objects/FamilyMember.js';
-export { GovernanceRecord } from './objects/GovernanceRecord.js';
-export { IndustryAssociation } from './objects/IndustryAssociation.js';
-export { Jurisdiction } from './objects/Jurisdiction.js';
+export { Assoc6492EuEmfConceptNode } from './objects/Assoc6492EuEmfConceptNode.js';
+export { Assoc6492EuEmfCrosswalkEdge } from './objects/Assoc6492EuEmfCrosswalkEdge.js';
+export { Assoc6492EuEmfReceipt } from './objects/Assoc6492EuEmfReceipt.js';
+export { Assoc6492EuEmfSchemeEntry } from './objects/Assoc6492EuEmfSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

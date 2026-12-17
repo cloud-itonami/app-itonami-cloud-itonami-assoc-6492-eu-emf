@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryAssociation } from './IndustryAssociation.js';
+import type { Assoc6492EuEmfSchemeEntry } from './Assoc6492EuEmfSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FamilyMember {
+export namespace Assoc6492EuEmfReceipt {
   export type PropertyKeys =
-    | 'adrReference'
-    | 'countryCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'repositorySlug'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'waveNumber';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentAssociation: $SingleLinkAccessor<IndustryAssociation>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc6492EuEmfSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adrReference: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CountryCode'
-     */
-    readonly countryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace FamilyMember {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,15 +70,39 @@ export namespace FamilyMember {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepositorySlug'
+     *   display name: 'ReceiptId'
      */
-    readonly repositorySlug: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace FamilyMember {
     /**
      *   property status: active
      *
-     *   display name: 'WaveNumber'
+     *   display name: 'VerifiedAt'
      */
-    readonly waveNumber: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FamilyMember, FamilyMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6492EuEmfReceipt, Assoc6492EuEmfReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FamilyMember.Props = keyof FamilyMember.Props,
-  > = $Osdk.Instance<FamilyMember, OPTIONS, K>;
+    K extends keyof Assoc6492EuEmfReceipt.Props = keyof Assoc6492EuEmfReceipt.Props,
+  > = $Osdk.Instance<Assoc6492EuEmfReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FamilyMember.Props = keyof FamilyMember.Props,
+    K extends keyof Assoc6492EuEmfReceipt.Props = keyof Assoc6492EuEmfReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FamilyMember extends $ObjectTypeDefinition {
+export interface Assoc6492EuEmfReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FamilyMember';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc6492EuEmfReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FamilyMember.ObjectSet;
-    props: FamilyMember.Props;
-    linksType: FamilyMember.Links;
-    strictProps: FamilyMember.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FamilyMember';
-    description: 'A sibling repository in the cloud-itonami-assoc-* compliance-fact family, linked by shared ISIC code and association governance.';
-    displayName: 'Family Member';
+    objectSet: Assoc6492EuEmfReceipt.ObjectSet;
+    props: Assoc6492EuEmfReceipt.Props;
+    linksType: Assoc6492EuEmfReceipt.Links;
+    strictProps: Assoc6492EuEmfReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc6492EuEmfReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-6492-EU-EMF.';
+    displayName: 'ASSOC-6492-EU-EMF Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface FamilyMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentAssociation: $ObjectMetadata.Link<IndustryAssociation, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc6492EuEmfSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'CanonicalTargetId'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CountryCode'
-       */
-      countryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface FamilyMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,15 +205,39 @@ export interface FamilyMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepositorySlug'
+       *   display name: 'ReceiptId'
        */
-      repositorySlug: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface FamilyMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WaveNumber'
+       *   display name: 'VerifiedAt'
        */
-      waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FamilyMember';
+    rid: 'ri.Assoc6492EuEmfReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FamilyMember = {
+export const Assoc6492EuEmfReceipt = {
   type: 'object',
-  apiName: 'FamilyMember',
+  apiName: 'Assoc6492EuEmfReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FamilyMember',
+    rid: 'ri.Assoc6492EuEmfReceipt',
   },
-} satisfies FamilyMember & { internalDoNotUseMetadata: { rid: string } } as FamilyMember;
+} satisfies Assoc6492EuEmfReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc6492EuEmfReceipt;

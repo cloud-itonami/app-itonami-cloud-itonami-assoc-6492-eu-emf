@@ -1,5 +1,3 @@
-export { catalogueAssociationSource } from './actions/catalogueAssociationSource.js';
-export { flagCatalogGap } from './actions/flagCatalogGap.js';
-export { linkFamilyMember } from './actions/linkFamilyMember.js';
-export { recordGovernanceDecision } from './actions/recordGovernanceDecision.js';
-export { verifySourceAvailability } from './actions/verifySourceAvailability.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
