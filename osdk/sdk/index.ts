@@ -1,22 +1,16 @@
-export {
-  catalogueAssociationSource,
-  flagCatalogGap,
-  linkFamilyMember,
-  recordGovernanceDecision,
-  verifySourceAvailability,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CatalogGap,
-  ComplianceSource,
-  FamilyMember,
-  GovernanceRecord,
-  IndustryAssociation,
-  Jurisdiction,
+  Assoc6492EuEmfConceptNode,
+  Assoc6492EuEmfCrosswalkEdge,
+  Assoc6492EuEmfReceipt,
+  Assoc6492EuEmfSchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

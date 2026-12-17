@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-assoc-6492-eu-emf" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-64-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.euemfindustrysourcecatalog" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.assoc6492euemf" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiAssoc6492EuEmf" as const;
-export const ONTOLOGY_DISPLAY_NAME = "European Mortgage Federation Source Catalog" as const;
-export const ONTOLOGY_SUMMARY = "Read-only reference archive ontology cataloguing the European Mortgage Federation (EMF/EMF-ECBC) as an ISIC 6492 supranational industry association, its compliance sources, and jurisdictional linkages" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/eu-emf-industry-source-catalog-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ASSOC-6492-EU-EMF Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ASSOC-6492-EU-EMF: cloud-itonami-assoc-6492-eu-emf" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "assoc6492EuEmfToRepositoryAnchor",
+    "fromObject": "Assoc6492EuEmfSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "assoc6492EuEmfToCanonicalParent",
+    "fromObject": "Assoc6492EuEmfSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
+export const SDK_PACKAGE_NAME = "@itonami/assoc-6492-eu-emf-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "IndustryAssociation": "entityId",
-  "ComplianceSource": "entityId",
-  "Jurisdiction": "entityId",
-  "CatalogGap": "entityId",
-  "FamilyMember": "entityId",
-  "GovernanceRecord": "entityId"
+  "Assoc6492EuEmfSchemeEntry": "schemeEntryId",
+  "Assoc6492EuEmfConceptNode": "conceptNodeId",
+  "Assoc6492EuEmfCrosswalkEdge": "crosswalkEdgeId",
+  "Assoc6492EuEmfReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "catalogue-association-source": {
-    "objectType": "ComplianceSource",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Assoc6492EuEmfSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "flag-catalog-gap": {
-    "objectType": "CatalogGap",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Assoc6492EuEmfConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "link-family-member": {
-    "objectType": "FamilyMember",
-    "primaryKey": "entityId"
-  },
-  "record-governance-decision": {
-    "objectType": "GovernanceRecord",
-    "primaryKey": "entityId"
-  },
-  "verify-source-availability": {
-    "objectType": "ComplianceSource",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Assoc6492EuEmfCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
